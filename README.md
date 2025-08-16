@@ -9,7 +9,7 @@ The `actionsMonitoR` R package was created to allow GitHub users to monitor the 
 
 `actionsMonitoR` provides one function to fetch the latest status of every workflow and another to display the results in an interactive dashboard table.
 
-Gemini's write-up:
+Gemini's write-up (with light editing):
 
 ## Features
 
@@ -24,7 +24,7 @@ You can install the development version of `actionsMonitoR` from GitHub with:
 
 ```r
 # install.packages("remotes")
-remotes::install_github("smach/actionsMonitoR")
+remotes::install_github("smach/actionsMonitor", build_vignettes = TRUE)
 ```
 
 ## Authentication: GitHub PAT
