@@ -1,0 +1,28 @@
+Package: actionsMonitoR
+Type: Package
+Title: Get Data Frame of Authenticated User's GitHub Actions Across All Repos
+Version: 0.1.0
+Authors@R: person(
+    "Sharon", "Machlis",
+    role = c("aut", "cre"),
+    email = "smachlis@gmail.com",
+    comment = NULL
+  )
+Description: Easily see all your GitHub Actions in all your repos.
+    Info includes when last run and type of last trigger.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Imports:
+    gh,
+    purrr,
+    rlang,
+    glue,
+    dplyr,
+    htmltools,
+    reactable
+RoxygenNote: 7.3.2
+Suggests: 
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
