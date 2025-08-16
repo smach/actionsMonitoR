@@ -1,13 +1,13 @@
-# actionsMonitorR
+# actionsMonitoR
 
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
-[![R-CMD-check](https://github.com/YOUR_USERNAME/actionsMonitorR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/smach/actionsMonitorR/actions/workflows/R-CMD-check.yaml)
+[![R-CMD-check](https://github.com/smach/actionsMonitoR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/smach/actionsMonitoR/actions/workflows/R-CMD-check.yaml)
 
 This R package was written almost entirely by Gemini 2.5 Pro! I wanted to test out its R prowess. It did very well except when I asked it to write tests, when it went off the rails.
 
-The `actionsMonitorR` R package was created to allow GitHub users to monitor the status their GitHub Actions across all repositories in an account. As far as I know, you can't do this in the GitHub Web UI; you can only look repo by repo, which is somewhat onerous if you have more than a few repositories in your account. 
+The `actionsMonitoR` R package was created to allow GitHub users to monitor the status their GitHub Actions across all repositories in an account. As far as I know, you can't do this in the GitHub Web UI; you can only look repo by repo, which is somewhat onerous if you have more than a few repositories in your account. 
 
-`actionsMonitorR` provides one function to fetch the latest status of every workflow and another to display the results in an interactive dashboard table.
+`actionsMonitoR` provides one function to fetch the latest status of every workflow and another to display the results in an interactive dashboard table.
 
 Gemini's write-up:
 
@@ -20,11 +20,11 @@ Gemini's write-up:
 
 ## Installation
 
-You can install the development version of `actionsMonitorR` from GitHub with:
+You can install the development version of `actionsMonitoR` from GitHub with:
 
 ```r
 # install.packages("remotes")
-remotes::install_github("smach/actionsMonitorR")
+remotes::install_github("smach/actionsMonitoR")
 ```
 
 ## Authentication: GitHub PAT
@@ -45,7 +45,7 @@ To access your repository data (especially for private repos), this package requ
 The primary workflow involves two simple steps: fetching the data and then formatting it for display.
 
 ```r
-library(actionsMonitorR)
+library(actionsMonitoR)
 
 # 1. Fetch the data for all your repositories
 # This will print live feedback to your console.

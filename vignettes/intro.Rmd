@@ -1,0 +1,73 @@
+---
+title: "Intro"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Intro}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(actionsMonitoR)
+```
+
+# actionsMonitoR
+
+This R package was written almost entirely by Gemini 2.5 Pro! I wanted to test out its R prowess. It did very well except when I asked it to write tests, when it went off the rails.
+
+The `actionsMonitoR` R package was created to allow GitHub users to monitor the status their GitHub Actions across all repositories in an account. As far as I know, you can't do this in the GitHub Web UI; you can only look repo by repo, which is somewhat onerous if you have more than a few repositories in your account. 
+
+`actionsMonitoR` provides one function to fetch the latest status of every workflow and another to display the results in an interactive dashboard table.
+
+Gemini's write-up:
+
+## Features
+
+* Fetches the latest run status for every workflow in every repository in your account.
+* Provides live console feedback as it processes your repositories.
+* Includes details like the trigger event (`schedule`, `push`, etc.), conclusion status (`success`, `failure`), and last run time.
+* A dedicated formatting function to create a polished, interactive dashboard with `reactable`.
+
+## Installation
+
+You can install the development version of `actionsMonitoR` from GitHub with:
+
+```r
+# install.packages("remotes")
+remotes::install_github("smach/actionsMonitoR")
+```
+
+## Authentication: GitHub PAT
+
+To access your repository data (especially for private repos), this package requires a GitHub Personal Access Token (PAT).
+
+1.  **Create a PAT:** Follow the official [GitHub instructions](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) to create a "fine-grained" token.
+    * **Repository access**: Select "All repositories".
+    * **Permissions**: Under "Repository permissions", set **Actions** to "Read-only".
+2.  **Store the PAT:** The best way to store your PAT for R is using the `gitcreds` package. Run the following command in your R console and paste your PAT when prompted.
+    ```r
+    # install.packages("gitcreds")
+    gitcreds::gitcreds_set()
+    ```
+
+## Usage
+
+The primary workflow involves two simple steps: fetching the data and then formatting it for display.
+
+```r
+library(actionsMonitoR)
+
+# 1. Fetch the data for all your repositories
+# This will print live feedback to your console.
+actions_data <- fetch_actions_data()
+
+# 2. Display the data in an interactive dashboard
+format_actions_dashboard(actions_data)
+```
