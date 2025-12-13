@@ -10,7 +10,8 @@ vignette: >
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
   collapse = TRUE,
-  comment = "#>"
+  comment = "#>",
+  eval = FALSE
 )
 ```
 
@@ -20,7 +21,7 @@ library(actionsMonitoR)
 
 # actionsMonitoR
 
-This R package was written almost entirely by Gemini 2.5 Pro! I wanted to test out its R prowess. It did very well except when I asked it to write tests, when it went off the rails.
+This R package was written mostly by by Gemini 2.5 Pro and Claude Opus. I wanted to test out their R skills. Gemini did very well except when I asked it to write tests, when it went off the rails. Claude wrote me a function to deploy a remote GitHub Action from my local Windows PC - I needed this for another project I'm working on - and I decided to add that function here as well.
 
 The `actionsMonitoR` R package was created to allow GitHub users to monitor the status their GitHub Actions across all repositories in an account. As far as I know, you can't do this in the GitHub Web UI; you can only look repo by repo, which is somewhat onerous if you have more than a few repositories in your account. 
 
@@ -70,4 +71,12 @@ actions_data <- fetch_actions_data()
 
 # 2. Display the data in an interactive dashboard
 format_actions_dashboard(actions_data)
+```
+
+## Trigger a GitHub Action remotely
+
+To kick off a GitHub Action from your local system:
+
+```r
+trigger_github_action("user_name/repo_name", "workflow_name.yml")
 ```

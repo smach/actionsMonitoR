@@ -1,7 +1,7 @@
 Package: actionsMonitoR
 Type: Package
 Title: Get Data Frame of Authenticated User's GitHub Actions Across All Repos
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: person(
     "Sharon", "Machlis",
     role = c("aut", "cre"),
@@ -20,7 +20,8 @@ Imports:
     glue,
     dplyr,
     htmltools,
-    reactable
+    reactable,
+    httr
 RoxygenNote: 7.3.2
 Suggests: 
     knitr,
